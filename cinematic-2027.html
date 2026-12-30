@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy New Year 2027</title>
+<meta name="description" content="Leave 2026 behind and cross midnight into the first morning of 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&display=swap">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#020810}
+#film{height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden;container-type:size;background:linear-gradient(#020810,#0a2331 64%,#03141c 64%);color:#f3f7f4;font-family:Anybody,sans-serif;scrollbar-width:none;position:relative}
+#film::-webkit-scrollbar{display:none}
+#film:focus-visible{outline:2px solid #ffc06b;outline-offset:-3px}
+#track{height:850cqh}
+#stage{position:sticky;top:0;height:100cqh;overflow:hidden;touch-action:pan-y}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bar{position:absolute;left:0;right:0;height:max(52px,8cqh);background:#000;z-index:2}
+.bar.t{top:0;transform-origin:top}
+.bar.b{bottom:0;transform-origin:bottom}
+.ctl{position:absolute;z-index:4;top:0;left:0;right:0;height:max(52px,8cqh);padding:0 5cqw;display:flex;align-items:center;justify-content:space-between;font-size:16px;font-variant-numeric:tabular-nums}
+#film button{font:500 15px Anybody,sans-serif;color:#06202b;background:#ffd08a;border:0;border-radius:3px;padding:9px 16px;cursor:pointer;min-height:38px}
+#film button:hover{background:#ffe3b5}
+#film button:focus-visible,#film input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.beat{position:absolute;z-index:3;left:5cqw;right:5cqw;bottom:max(64px,10cqh);opacity:0;visibility:hidden;pointer-events:none}
+#film .beat h1,#film .beat h2{margin:0;color:#f3f7f4;font-weight:640;font-size:min(4.6cqw,11cqh);line-height:1.02;letter-spacing:-.015em;white-space:nowrap}
+#film .beat .big{font-size:min(8.4cqw,15cqh);font-weight:800}
+.beat p{margin:12px 0 0;font-size:16px;line-height:1.45;color:#d5e3e2;font-variant-numeric:tabular-nums}
+#wish{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px;pointer-events:auto}
+#wish label{flex-basis:100%;font-size:15px}
+#film #wish input{font:400 16px Anybody,sans-serif;color:#fff;background:rgba(2,20,28,.72);border:1px solid #9fc0c4;border-radius:3px;padding:8px 12px;width:min(320px,56cqw);height:38px;box-sizing:border-box}
+#film #wish input::placeholder{color:#b9cfd0}
+#say{min-height:20px;font-size:14px!important;margin-top:8px!important}
+.lan{position:absolute;z-index:1;bottom:34%;width:170px;margin-left:-85px;text-align:center;font-size:15px;color:#fff;overflow-wrap:anywhere;animation:rise 15s linear forwards;pointer-events:none;text-shadow:0 1px 8px #06202b}
+.lan i{display:block;width:34px;height:44px;margin:0 auto 8px;border-radius:12px 12px 5px 5px;background:linear-gradient(#ffb45e,#fff0c4);box-shadow:0 0 34px 8px rgba(255,180,94,.6);animation:sway 3.4s ease-in-out infinite alternate}
+@keyframes rise{0%{transform:translateY(40px) scale(.7);opacity:0}8%{opacity:1}80%{opacity:1}100%{transform:translate(60px,-68cqh) scale(.55);opacity:0}}
+@keyframes sway{from{transform:rotate(-5deg) translateX(-6px)}to{transform:rotate(5deg) translateX(6px)}}
+@container (max-width:760px){
+#film .beat h1 span,#film .beat h2 span{display:block}
+#film .beat h1,#film .beat h2{font-size:min(7.4cqw,9cqh)}
+#film .beat .big{font-size:min(9.4cqw,13cqh)}
+}
+@media (prefers-reduced-motion:reduce){.lan i{animation:none}}
+</style>
+</head>
+<body>
+<main id="film" tabindex="0" aria-label="Happy New Year 2027, a scrolling film from the last night of 2026 to the first morning of 2027">
+<div id="track"><div id="stage">
+<canvas id="gl" role="img" aria-label="The number 2026 made of embers above dark water. It blows away, counts down, and becomes 2027 at sunrise."></canvas>
+<div class="bar t"></div><div class="bar b"></div>
+<div class="ctl"><span id="clock">23:00</span><button id="play" type="button">Play</button></div>
+
+<div class="beat" data-a="-1" data-b=".13"><h1><span>The last night</span> <span>of 2026</span></h1><p id="left"></p><p>Scroll to cross midnight, or press Play.</p></div>
+<div class="beat" data-a=".15" data-b=".245"><h2><span>Leave the</span> <span>heavy days here.</span></h2></div>
+<div class="beat" data-a=".245" data-b=".335"><h2><span>Let the unfinished</span> <span>plans go.</span></h2></div>
+<div class="beat" data-a=".335" data-b=".42"><h2><span>Keep the people</span> <span>who stayed.</span></h2></div>
+<div class="beat" data-a=".56" data-b=".77"><h2 class="big">Happy New Year</h2><p>Tap the sky to launch a firework.</p></div>
+<div class="beat" data-a=".86" data-b="2"><h2>Good morning, 2027</h2><form id="wish" novalidate><label for="w">Send one wish up with the sun</label><input id="w" maxlength="60" autocomplete="off" placeholder="More time with family" aria-describedby="say"><button>Release lantern</button></form><p id="say" aria-live="polite"></p></div>
+</div></div>
+</main>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),film=$('#film'),stage=$('#stage'),glc=$('#gl'),play=$('#play');
+const C=document.createElement('canvas'),x=C.getContext('2d');
+let still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const gl=glc.getContext('webgl',{antialias:false,alpha:false});
+let U={},ok=false;
+
+/* Sky, sun, hills, clouds and water */
+const FS=`precision highp float;
+uniform vec2 r;uniform float t,d;uniform vec3 f;uniform sampler2D e;
+float H(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float N(vec2 p){vec2 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);return mix(mix(H(i),H(i+vec2(1.,0.)),u.x),mix(H(i+vec2(0.,1.)),H(i+vec2(1.,1.)),u.x),u.y);}
+float F(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*N(p);p=p*2.03+17.;a*=.5;}return v;}
+vec3 sky(vec2 q){
+float y=max(q.y,0.);
+vec3 n=mix(vec3(.045,.16,.22),vec3(.008,.03,.06),smoothstep(0.,.5,y));
+vec3 m=mix(vec3(1.,.7,.4),vec3(.86,.42,.34),smoothstep(0.,.15,y));
+m=mix(m,vec3(.24,.44,.52),smoothstep(.1,.36,y));
+m=mix(m,vec3(.07,.22,.32),smoothstep(.3,.66,y));
+vec3 c=mix(n,m,d);
+vec2 g=q*85.,id=floor(g);float s=H(id);
+c+=step(.975,s)*smoothstep(.32,0.,length(fract(g)-.5))*(.55+.45*sin(t*2.+s*900.))*(1.-d)*smoothstep(.04,.25,y);
+vec2 sp=vec2(.17*r.x/r.y,mix(-.1,.14,d));float l=length(q-sp);
+c+=vec3(1.,.55,.28)*d*.38/(1.+l*l*45.);
+c=mix(c,vec3(1.,.94,.78),smoothstep(.057,.053,l)*d);
+float k=F(q*vec2(1.7,6.)+vec2(t*.018,t*.004));
+c=mix(c,mix(vec3(.05,.13,.17),vec3(1.,.62,.46),d)+f*.5,smoothstep(.46,.8,k)*.55*smoothstep(.02,.16,y));
+c+=f*.3*exp(-y*2.2);
+float a=.03+.075*N(vec2(q.x*2.3+4.,1.));
+c=mix(c,mix(vec3(.014,.055,.075),vec3(.38,.29,.31),d)+f*.06,smoothstep(.002,-.002,y-a));
+float b=.006+.05*N(vec2(q.x*4.2+9.,3.));
+c=mix(c,mix(vec3(.004,.018,.026),vec3(.1,.14,.18),d),smoothstep(.002,-.002,y-b));
+return c;}
+void main(){
+vec2 v=gl_FragCoord.xy/r;float a=r.x/r.y,h=.36;vec3 c;
+if(v.y>h){
+c=sky(vec2((v.x-.5)*a,v.y-h));vec3 g=vec3(0.);
+for(int i=0;i<8;i++){float k=float(i)*.785;g+=texture2D(e,v+vec2(cos(k)/a,sin(k))*.014).rgb;}
+c+=texture2D(e,v).rgb+g*.075;
+}else{
+float p=h-v.y,z=1./(p+.04);
+float w=N(vec2((v.x-.5)*a*z*2.6+t*.25,z*3.2+t*1.1))+.5*N(vec2((v.x-.5)*a*z*6.-t*.3,z*7.+t*1.7))-.75;
+float o=w*(p+.012)*.42;
+vec2 q=vec2(v.x+o*.22,h+max(p+o*.8,.001));
+c=sky(vec2((q.x-.5)*a,q.y-h))*.72+texture2D(e,q).rgb*.62;
+c+=smoothstep(.32,.7,w)*mix(vec3(.02,.06,.08),vec3(.3,.18,.1),d);
+c=mix(c,vec3(.01,.055,.075),smoothstep(0.,.3,p)*.74);
+}
+vec2 u=v-.5;c*=1.-dot(u,u)*.75;
+c+=(H(gl_FragCoord.xy*.37+fract(t)*31.)-.5)*.04;
+gl_FragColor=vec4(c,1.);}`;
+
+if(gl){
+const sh=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);return o};
+const P=gl.createProgram();
+gl.attachShader(P,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);
+ok=gl.getProgramParameter(P,gl.LINK_STATUS);
+if(ok){
+gl.useProgram(P);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const a=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+for(const n of ['r','t','d','f'])U[n]=gl.getUniformLocation(P,n);
+gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+for(const [k,v] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+}}
+if(!ok)glc.replaceWith(C);
+
+/* Embers that form the numbers */
+const R=Math.random,sm=(a,b,v)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)};
+let W=0,Hh=0,S=1,u=1,shapes=[],parts=[],rockets=[],sparks=[],fl=[0,0,0];
+const COL=['#ff9d4d','#ffc06b','#ffe3a8'],FIRE=[[255,176,84],[255,120,92],[140,224,226],[255,236,184]];
+function shape(txt){
+const o=document.createElement('canvas');o.width=W;o.height=Hh;
+const c=o.getContext('2d',{willReadFrequently:true});
+c.font='900 100px Anybody, sans-serif';
+const fs=Math.min(Hh*.43,100*W*.86/c.measureText(txt).width);
+c.font='900 '+fs+'px Anybody, sans-serif';c.textAlign='center';c.fillStyle='#ffb45e';
+c.fillText(txt,W/2,Hh*.365+fs*.35);
+const D=c.getImageData(0,0,W,Hh).data,st=Math.max(2,Math.round(W/480)),pts=[];
+for(let j=0;j<Hh;j+=st)for(let i=0;i<W;i+=st)if(D[(j*W+i)*4+3]>128)pts.push([i,j]);
+if(!pts.length)pts.push([W/2,Hh/3]);
+return {o,p:parts.map(()=>{const q=pts[R()*pts.length|0];return [q[0]+(R()-.5)*st,q[1]+(R()-.5)*st]})};
+}
+function size(){
+const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
+S=Math.min(devicePixelRatio||1,1.5,1500/w);
+W=C.width=glc.width=Math.round(w*S);Hh=C.height=glc.height=Math.round(h*S);u=Math.max(.55,W/1200);
+if(!parts.length){const n=w<600?2200:3800;for(let i=0;i<n;i++)parts.push({x:R()*W,y:R()*Hh*.62,vx:0,vy:0,s:R()})}
+shapes=['2026','3','2','1','2027'].map(shape);
+if(ok)gl.viewport(0,0,W,Hh);
+}
+size();
+new ResizeObserver(size).observe(stage);
+if(document.fonts)document.fonts.load('900 100px Anybody','2026').then(size,()=>{});
+
+/* Fireworks */
+function boom(X,Y,c){
+const n=still?0:80+R()*50|0,v=(5+R()*4)*u,ring=R()<.3;
+for(let i=0;i<n&&sparks.length<1700;i++){const a=R()*6.283,k=ring?v:v*Math.sqrt(R());sparks.push({x:X,y:Y,vx:Math.cos(a)*k,vy:Math.sin(a)*k,l:1,d:.008+R()*.012,c:R()<.2?FIRE[3]:c})}
+for(let i=0;i<3;i++)fl[i]=Math.min(1.1,fl[i]+c[i]/255*.5);
+}
+function launch(X,Y){const y0=Hh*.63,g=.09*u;rockets.push({x:X,y:y0,vx:(R()-.5)*u,vy:-Math.sqrt(2*g*Math.max(40,y0-Y)),c:FIRE[R()*3|0]})}
+
+/* Pointer, playback and text */
+let mx=-9999,my=-9999;
+const at=e=>{const b=stage.getBoundingClientRect();return [(e.clientX-b.left)*S,(e.clientY-b.top)*S]};
+stage.addEventListener('pointermove',e=>{[mx,my]=at(e)});
+stage.addEventListener('pointerleave',()=>{mx=my=-9999});
+stage.addEventListener('click',e=>{if(e.target.closest('button,form'))return;if(q>.54&&!still){const [a,b]=at(e);launch(a,Math.min(b,Hh*.52))}});
+let playing=false,pos=0,q=0,last=performance.now(),T=0,prev=0,burst=0,next=0;
+const setPlay=v=>{playing=v;play.textContent=v?'Pause':(film.scrollTop>10&&q>.98?'Replay':'Play')};
+play.onclick=()=>{
+if(playing)return setPlay(false);
+still=false;if(film.scrollTop>=film.scrollHeight-film.clientHeight-4){film.scrollTop=0;q=0}
+pos=film.scrollTop;setPlay(true)};
+for(const k of ['wheel','touchstart','keydown'])film.addEventListener(k,e=>{if(playing&&!(e.target.closest&&e.target.closest('button')))setPlay(false)},{passive:true});
+const beats=[...document.querySelectorAll('.beat')].map(el=>({el,h:el.querySelector('h1,h2'),a:+el.dataset.a,b:+el.dataset.b}));
+const two=n=>String(n).padStart(2,'0');
+function ui(){
+for(const b of beats){
+const o=(b.a<0?1:sm(b.a,b.a+.022,q))*(b.b>1?1:1-sm(b.b-.022,b.b,q));
+b.el.style.opacity=o;b.el.style.visibility=o>.02?'visible':'hidden';
+if(o>.02){const a=Math.max(0,b.a),k=Math.min(1,(q-a)/(Math.min(1,b.b)-a));b.h.style.fontStretch=(72+44*Math.max(0,k)).toFixed(1)+'%'}
+}
+const m=q<.42?1380+q/.42*59:q<.54?1439:(q-.54)/.46*400;
+$('#clock').textContent=two(Math.floor(m/60)%24)+':'+two(Math.floor(m)%60);
+const open=1-sm(.535,.57,q);
+document.querySelectorAll('.bar').forEach(b=>b.style.transform='scaleY('+open+')');
+}
+function tick(){
+const s=Math.floor((new Date(2027,0,1)-Date.now())/1000);
+$('#left').textContent=s>0?(s>=86400?Math.floor(s/86400)+' days ':'')+Math.floor(s/3600)%24+' hr '+two(Math.floor(s/60)%60)+' min '+two(s%60)+' sec until 2027 where you are':'2027 has arrived where you are';
+}
+tick();setInterval(tick,1000);
+
+/* Main loop */
+function frame(now){
+requestAnimationFrame(frame);
+const dt=Math.min(.05,(now-last)/1000);last=now;if(!W)return;
+const f=dt*60;if(!still)T+=dt;
+const max=film.scrollHeight-film.clientHeight;
+if(playing){pos=Math.min(max,pos+max*dt/36);film.scrollTop=pos;if(pos>=max){q=1;setPlay(false)}}
+const goal=max>0?film.scrollTop/max:0;q+=(goal-q)*(still?1:1-Math.pow(.9,f));
+ui();
+const idx=q<.42?0:q<.46?1:q<.5?2:q<.54?3:4;
+if(idx!==prev){
+if(idx===4&&prev<4&&!still){
+burst=T+.55;fl=[1.1,.85,.55];
+for(const p of parts){const a=R()*6.283,k=(6+R()*22)*u;p.vx=Math.cos(a)*k;p.vy=Math.sin(a)*k*.7-3*u}
+for(let i=0;i<5;i++)launch(W*(.12+.19*i),Hh*(.1+R()*.25));
+}
+prev=idx}
+x.globalCompositeOperation='destination-out';x.globalAlpha=still?1:1-Math.pow(.78,f);x.fillStyle='#000';x.fillRect(0,0,W,Hh);
+x.globalCompositeOperation='lighter';
+const sh=shapes[idx],gone=(q-.11)/.2,damp=Math.pow(.86,f),drag=Math.pow(.975,f),g0=still?1:.22;
+const formed=idx===0?1-sm(0,.6,gone):T<burst?0:1;
+x.globalAlpha=.16*formed*g0;x.drawImage(sh.o,0,0);
+const n=parts.length,rad=80*u;
+for(let i=0;i<n;i++){
+if(i%Math.ceil(n/3)===0)x.fillStyle=COL[Math.min(2,Math.floor(i/n*3+.01))];
+const p=parts[i],t=sh.p[i];
+const hold=idx===0?(t[0]/W*.7+p.s*.3)>gone:T>=burst;
+if(still){if(!hold)continue;p.x=t[0];p.y=t[1];p.vx=p.vy=0}
+else{
+if(hold){p.vx=(p.vx+(t[0]-p.x)*.022*f)*damp;p.vy=(p.vy+(t[1]-p.y)*.022*f)*damp}
+else{
+p.vx=(p.vx+(Math.sin(p.y*.008/u+T*.7+p.s*6)*.07+.05)*u*f)*drag;
+p.vy=(p.vy+(Math.cos(p.x*.006/u+T*.5+p.s*9)*.06-.018)*u*f)*drag;
+if(p.x>W+12)p.x=-10;if(p.x<-12)p.x=W+10;if(p.y<-12)p.y=Hh*.62;if(p.y>Hh*.635)p.vy=-Math.abs(p.vy)*.5-.2;
+}
+const ax=p.x-mx,ay=p.y-my,l=ax*ax+ay*ay;
+if(l<rad*rad&&l>1){const k=(1-Math.sqrt(l)/rad)*1.6*u*f/Math.sqrt(l);p.vx+=ax*k;p.vy+=ay*k}
+p.x+=p.vx*f;p.y+=p.vy*f;
+}
+const fast=Math.min(1,(Math.abs(p.vx)+Math.abs(p.vy))/(3*u));
+x.globalAlpha=(.6+.4*Math.sin(T*3+p.s*60))*(hold?(1.15*g0+fast*.35):.55);
+const z=(1.5+p.s*1.7)*Math.max(.8,u);x.fillRect(p.x-z/2,p.y-z/2,z,z);
+}
+if(!still&&q>.55&&q<.8&&T>next){next=T+.25+R()*.6;launch(W*(.08+R()*.84),Hh*(.09+R()*.32))}
+for(let i=rockets.length;i--;){const k=rockets[i];k.vy+=.09*u*f;k.x+=k.vx*f;k.y+=k.vy*f;
+x.globalAlpha=.9;x.fillStyle='#ffe3a8';x.fillRect(k.x-1.3*u,k.y-2*u,2.6*u,5*u);
+if(k.vy>-.5*u){boom(k.x,k.y,k.c);rockets.splice(i,1)}}
+const sd=Math.pow(.965,f);
+for(let i=sparks.length;i--;){const k=sparks[i];k.vx*=sd;k.vy=k.vy*sd+.045*u*f;k.x+=k.vx*f;k.y+=k.vy*f;k.l-=k.d*f;
+if(k.l<=0||k.y>Hh*.64){sparks[i]=sparks[sparks.length-1];sparks.pop();continue}
+x.globalAlpha=k.l*(k.l<.4?.5+R()*.5:1);x.fillStyle='rgb('+k.c+')';const z=2.5*u;x.fillRect(k.x-z/2,k.y-z/2,z,z)}
+const fd=Math.pow(.94,f);fl=fl.map(v=>v*fd);
+if(ok){
+gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,C);
+gl.uniform2f(U.r,W,Hh);gl.uniform1f(U.t,T+20);gl.uniform1f(U.d,sm(.75,.95,q));gl.uniform3f(U.f,fl[0],fl[1],fl[2]);
+gl.drawArrays(gl.TRIANGLES,0,3)}
+}
+requestAnimationFrame(frame);
+
+/* Wish lantern */
+$('#w').addEventListener('input',()=>{$('#say').textContent=''});
+$('#wish').addEventListener('submit',e=>{
+e.preventDefault();const v=$('#w').value.trim();
+if(!v){$('#say').textContent='Write a wish first, then release the lantern.';$('#w').focus();return}
+const l=document.createElement('div');l.className='lan';l.style.left=(25+R()*50)+'%';
+l.append(document.createElement('i'),document.createTextNode(v));stage.append(l);setTimeout(()=>l.remove(),15000);
+$('#w').value='';$('#say').textContent='Your lantern is rising.';
+});
+})();
+</script>
+</body>
+</html>
